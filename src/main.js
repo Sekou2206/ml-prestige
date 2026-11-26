@@ -62,6 +62,7 @@ function hero(b, foot) {
       <p class="b-line">${b.line}</p>
     </div>
     <div class="b-foot">${foot || stats(b)}</div>
+    <button class="b-cue" type="button" aria-label="Faire défiler"><span>Faites défiler</span><i></i></button>
   </div>`;
 }
 
@@ -483,6 +484,7 @@ function route() {
       hall.classList.remove('active');
       branch.innerHTML = key === 'location' ? locationView() : key === 'atelier' ? atelierView() : connexionView();
       branch.classList.add('active');
+      $('.b-cue')?.addEventListener('click', () => window.scrollTo({ top: window.innerHeight * 0.92, behavior: 'smooth' }));
       if (key === 'location') bindLocation();
       if (key === 'atelier') bindAtelier();
       if (key === 'connexion') bindConnexion();

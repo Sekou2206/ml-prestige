@@ -185,7 +185,7 @@ export class Showroom {
     ];
     const hubSeg = [];
     const hubMat = new THREE.MeshBasicMaterial({ color: PLAT, transparent: true, opacity: 0, toneMapped: false });
-    if (this.mobile) hubs.forEach(([, v]) => { v.x *= 0.3; v.z *= 0.5; v.y = 1.2 + (v.y - 1.6) * 0.45; });
+    hubs.forEach(([, v]) => { v.x *= this.mobile ? 0.3 : 0.78; v.z *= this.mobile ? 0.5 : 0.8; v.y = 1.25 + (v.y - 1.6) * (this.mobile ? 0.45 : 0.5); });
     hubs.forEach(([id, v], i) => {
       const s = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), hubMat);
       s.position.copy(v);
