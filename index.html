@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ML Prestige · Maison de services premium</title>
+  <meta name="description" content="ML Prestige : location de véhicules de luxe, réparation et entretien automobile, mise en relation entre marques, artistes et personnalités." />
+  <link rel="icon" href="./img/mono.png" />
+  <meta name="theme-color" content="#060607" />
+</head>
+<body>
+  <div id="word" aria-hidden="true"><span>PRESTIGE</span></div>
+  <canvas id="gl"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="loader">
+    <img src="./img/mono.png" alt="" class="loader-mono" />
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+  </div>
+
+  <header class="top">
+    <a href="#/" class="brand" aria-label="ML Prestige, accueil"><img src="./img/logo.png" alt="ML Prestige" /></a>
+    <nav class="switch" aria-label="Univers">
+      <a href="#/location" data-k="location">Location</a>
+      <a href="#/atelier" data-k="atelier">Atelier</a>
+      <a href="#/connexion" data-k="connexion">Connexion</a>
+    </nav>
+    <a class="cta-top" id="cta-top" target="_blank" rel="noopener">Réserver</a>
+  </header>
+
+  <section id="hall" class="view">
+    <div class="hall-head">
+      <p class="kicker">Maison de services premium</p>
+      <h1 class="hall-title">Trois univers. Une seule exigence.</h1>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <section id="branch" class="view"></section>
+
+  <div id="spots"></div>
+  <div id="sheet" aria-hidden="true"></div>
+  <div id="curtain"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
