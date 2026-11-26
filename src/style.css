@@ -266,6 +266,8 @@ body[data-route="atelier"] .spot.at { display: grid; }
 }
 
 @media (max-width: 820px) {
+  .b-head .kicker { flex-direction: column; gap: 10px; line-height: 1.6; max-width: 300px; margin: 0 auto; }
+  .spot.cx span { font-size: 11px; letter-spacing: 0.1em; }
   .spot-bar, .sh-backdrop, .th { backdrop-filter: none; }
   .spot-bar { background: rgba(10, 10, 11, 0.95); }
   body { font-size: 16px; }

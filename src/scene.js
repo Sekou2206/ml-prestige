@@ -184,6 +184,7 @@ export class Showroom {
     ];
     const hubSeg = [];
     const hubMat = new THREE.MeshBasicMaterial({ color: PLAT, transparent: true, opacity: 0, toneMapped: false });
+    if (this.mobile) hubs.forEach(([, v]) => { v.x *= 0.3; v.z *= 0.5; v.y = 1.2 + (v.y - 1.6) * 0.45; });
     hubs.forEach(([id, v], i) => {
       const s = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), hubMat);
       s.position.copy(v);
@@ -244,17 +245,19 @@ export class Showroom {
     this.car.traverse(o => { if (o.isMesh) meshes.push(o); });
     this.edgeMat = new THREE.LineBasicMaterial({ color: PLAT, transparent: true, opacity: 0.22, toneMapped: false, clippingPlanes: [this.clipEdge] });
     this.edgeMat.visible = false;
-    const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 60));
+    const build = o => {
+      const ls = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 38), this.edgeMat);
+      ls.raycast = () => {};
+      o.add(ls);
+    };
+    this.finishEdges = () => { while (meshes.length) build(meshes.shift()); };
+    const idle = window.requestIdleCallback ? fn => window.requestIdleCallback(fn, { timeout: 250 }) : fn => setTimeout(() => fn({ timeRemaining: () => 8, didTimeout: true }), 60);
     const step = deadline => {
-      while (meshes.length && deadline.timeRemaining() > 4) {
-        const o = meshes.shift();
-        const ls = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 38), this.edgeMat);
-        ls.raycast = () => {};
-        o.add(ls);
-      }
+      let n = 0;
+      while (meshes.length && (deadline.timeRemaining() > 4 || (deadline.didTimeout && n < 3))) { build(meshes.shift()); n++; }
       if (meshes.length) idle(step);
     };
-    setTimeout(() => idle(step), 1500);
+    setTimeout(() => idle(step), 1200);
   }
 
   adapt(dt) {
@@ -303,21 +306,35 @@ export class Showroom {
     const d = opts.duration ?? 1.8;
     const ease = 'power3.inOut';
     const aspect = window.innerWidth / window.innerHeight;
-    const far = aspect < 0.8 ? 2.6 : aspect < 1.2 ? 1.6 : 1;
+    const base = mode.replace('hover-', '');
+    const portrait = aspect < 0.8;
     const tgt = new THREE.Vector3(...p.target);
-    const pos = new THREE.Vector3(...p.pos).sub(tgt).multiplyScalar(far).add(tgt);
+    let pos = new THREE.Vector3(...p.pos);
+    let rot = p.rot;
+    let fov = p.fov;
+    if (portrait) {
+      const M = { hall: [11.4, 0.45, 0.62], location: [11, 1.15, 0.62], atelier: [12.2, 1.1, 1.05], connexion: [12.6, 1.35, 0.62] }[base] || [11.4, 0.45, 0.62];
+      const ang = Math.atan2(p.pos[0], p.pos[2]);
+      rot = ang - M[2];
+      tgt.set(0, M[1], 0);
+      const dir = new THREE.Vector3(Math.sin(ang), 0.16, Math.cos(ang)).normalize();
+      pos = tgt.clone().add(dir.multiplyScalar(M[0]));
+      fov = 38;
+    } else if (aspect < 1.2) {
+      pos.sub(tgt).multiplyScalar(1.6).add(tgt);
+    }
     gsap.to(this.camPos, { x: pos.x, y: pos.y, z: pos.z, duration: d, ease });
     gsap.to(this.camTarget, { x: tgt.x, y: tgt.y, z: tgt.z, duration: d, ease });
-    gsap.to(this.camera, { fov: p.fov, duration: d, ease, onUpdate: () => this.camera.updateProjectionMatrix() });
+    gsap.to(this.camera, { fov, duration: d, ease, onUpdate: () => this.camera.updateProjectionMatrix() });
     gsap.to(this.scene, { environmentIntensity: p.env, duration: d });
 
     const cur = this.rig.rotation.y;
-    const delta = ((p.rot - cur) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+    const delta = ((rot - cur) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
     gsap.to(this.rig.rotation, { y: cur + delta, duration: d * 1.05, ease });
 
-    this.spin.auto = this.reduced ? 0 : mode === 'hall' ? 0.035 : mode === 'location' ? 0.05 : mode === 'connexion' ? 0.03 : 0;
+    this.spin.auto = this.reduced || portrait ? 0 : mode === 'hall' ? 0.035 : mode === 'location' ? 0.05 : mode === 'connexion' ? 0.03 : 0;
 
-    if (mode === 'atelier') this.runScan();
+    if (mode === 'atelier') { this.finishEdges?.(); this.runScan(); }
     else if (this.scan.s > -10) this.clearScan();
 
     const net = mode === 'connexion';
