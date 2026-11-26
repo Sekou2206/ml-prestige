@@ -9,7 +9,7 @@ export class CarViewer {
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.domElement.addEventListener('webglcontextlost', e => e.preventDefault());
     r.setClearColor(0x000000, 0);
-    r.setPixelRatio(Math.min(window.devicePixelRatio, window.matchMedia('(max-width: 820px)').matches ? 1.25 : 1.5));
+    r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.toneMapping = THREE.NeutralToneMapping;
     r.domElement.className = 'viewer-canvas';
     this.renderer = r;

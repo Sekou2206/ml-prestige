@@ -108,7 +108,7 @@ export class Showroom {
   init() {
     const r = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.setClearColor(0x000000, 0);
-    this.maxDpr = Math.min(window.devicePixelRatio, this.mobile ? 1.25 : 1.5);
+    this.maxDpr = Math.min(window.devicePixelRatio, this.mobile ? 2 : 1.5);
     this.dpr = this.maxDpr;
     r.setPixelRatio(this.dpr);
     this.frames = [];
@@ -131,6 +131,7 @@ export class Showroom {
     this.buildNetwork();
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    new ResizeObserver(() => this.resize()).observe(this.canvas);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.timer.reset?.(); });
     this.bindPointer();
   }
@@ -265,7 +266,7 @@ export class Showroom {
     if (this.frames.length < 90) return;
     const avg = this.frames.reduce((a, b) => a + b, 0) / this.frames.length;
     this.frames.length = 0;
-    const floor = this.mobile ? 0.8 : 1;
+    const floor = 1;
     if (avg > 0.024 && this.dpr > floor) {
       this.dpr = Math.max(floor, this.dpr - 0.25);
       this.renderer.setPixelRatio(this.dpr);
@@ -291,12 +292,19 @@ export class Showroom {
     });
   }
 
+  size() {
+    return { w: this.canvas.clientWidth || window.innerWidth, h: this.canvas.clientHeight || window.innerHeight };
+  }
+
   resize() {
-    const w = window.innerWidth, h = window.innerHeight;
+    const { w, h } = this.size();
     this.mobile = window.matchMedia('(max-width: 820px)').matches;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    const portrait = w / h < 0.8;
+    if (this.portrait !== undefined && portrait !== this.portrait) this.setMode(this.mode, { duration: 0.6 });
+    this.portrait = portrait;
   }
 
   setMode(mode, opts = {}) {
@@ -305,7 +313,8 @@ export class Showroom {
     this.mode = mode;
     const d = opts.duration ?? 1.8;
     const ease = 'power3.inOut';
-    const aspect = window.innerWidth / window.innerHeight;
+    const { w: vw, h: vh } = this.size();
+    const aspect = vw / vh;
     const base = mode.replace('hover-', '');
     const portrait = aspect < 0.8;
     const tgt = new THREE.Vector3(...p.target);
@@ -313,7 +322,7 @@ export class Showroom {
     let rot = p.rot;
     let fov = p.fov;
     if (portrait) {
-      const M = { hall: [11.4, 0.45, 0.62], location: [11, 1.15, 0.62], atelier: [12.2, 1.1, 1.05], connexion: [12.6, 1.35, 0.62] }[base] || [11.4, 0.45, 0.62];
+      const M = { hall: [11.8, 0.45, 0.62], location: [12, 1.05, 0.62], atelier: [12.2, 1.1, 1.05], connexion: [12.6, 1.35, 0.62] }[base] || [11.4, 0.45, 0.62];
       const ang = Math.atan2(p.pos[0], p.pos[2]);
       rot = ang - M[2];
       tgt.set(0, M[1], 0);
@@ -368,7 +377,8 @@ export class Showroom {
     this.camera.getWorldDirection(dir);
     const behind = v.clone().sub(this.camera.position).dot(dir) < 0;
     v.project(this.camera);
-    return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, behind };
+    const { w, h } = this.size();
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, behind };
   }
 
   loop() {
