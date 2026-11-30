@@ -6,7 +6,7 @@ import './style.css';
 import gsap from 'gsap';
 import { Showroom } from './scene.js';
 import { CarViewer } from './viewer.js';
-import { CONFIG, BRANCHES, FLEET, FORMULAS, ATELIER_SPOTS, CONNEXION_NODES, CONNEXION_SERVICES, CREDITS } from './data.js';
+import { CONFIG, BRANCHES, FLEET, FORMULAS, ATELIER_SPOTS, CONNEXION_NODES, CONNEXION_SERVICES, CREDITS, GALLERY } from './data.js';
 
 gsap.ticker.lagSmoothing(0);
 
@@ -25,7 +25,7 @@ let viewer = null;
 function buildChoices() {
   const wrap = $('#choices');
   wrap.innerHTML = Object.values(BRANCHES).map(b => `
-    <a class="choice" href="#/${b.key}" data-k="${b.key}">
+    <a class="choice" href="#/${b.slug}" data-k="${b.key}">
       <span class="c-index mono">${b.index}</span>
       <span class="c-title">${b.title}</span>
       <span class="c-kicker">${b.kicker}</span>
@@ -90,10 +90,16 @@ function footer(current) {
   <section class="sec sec-end">
     <div class="wrap">
       <div class="next">
-        ${others.map(o => `<a href="#/${o.key}" class="next-link"><span class="mono">${o.index}</span><b>${o.title}</b><em>${o.kicker}</em>${arrow}</a>`).join('')}
+        ${others.map(o => `<a href="#/${o.slug}" class="next-link"><span class="mono">${o.index}</span><b>${o.title}</b><em>${o.kicker}</em>${arrow}</a>`).join('')}
+      </div>
+      <div class="contact">
+        <div><span>Garage</span><a href="${CONFIG.maps}" target="_blank" rel="noopener">${CONFIG.address.join('<br />')}</a></div>
+        <div><span>Téléphone</span>${CONFIG.phones.map(p => `<a href="tel:+33${p.replace(/\s/g, '').slice(1)}">${p}</a>`).join('')}</div>
+        <div><span>Email</span><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div>
+        <div><span>Réseaux</span><a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram ${CONFIG.instagramHandle}</a></div>
       </div>
       <footer class="foot">
-        <img src="./img/logo.png" alt="ML Prestige" />
+        <img src="./img/logo-wings.png" alt="ML Prestige" />
         <nav class="foot-links">
           <a href="#/">Accueil</a>
           <a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a>
@@ -204,11 +210,17 @@ function connexionView() {
   const b = BRANCHES.connexion;
   return `${hero(b)}
   <div class="b-body">
-    ${sec('01', 'Le réseau', 'Quatre pôles, un seul point d’entrée.', `
-      <div class="grid4">${CONNEXION_NODES.map((n, i) => `<div class="tile"><span class="mono">${pad(i + 1)}</span><b>${n.label}</b><p>${n.text}</p></div>`).join('')}</div>`)}
+    ${sec('01', 'En images', 'Tournages, studios, tribunes, soirées. Quelques moments partagés avec celles et ceux qui roulent avec nous.', `
+      <div class="gallery">
+        ${GALLERY.map((g, i) => g.type === 'video'
+          ? `<button class="gal gal-video" data-i="${i}"><video src="${g.src}" poster="${g.poster}" muted loop playsinline preload="none"></video><span class="gal-tag">Vidéo</span></button>`
+          : `<button class="gal" data-i="${i}"><img src="${g.src}" alt="Partenariat ML Prestige" loading="lazy" /></button>`).join('')}
+      </div>`)}
     ${sec('02', 'Ce que nous faisons', '', `
       <div class="grid2">${CONNEXION_SERVICES.map((s, i) => `<div class="tile big"><span class="mono">${pad(i + 1)}</span><b>${s.title}</b><p>${s.text}</p></div>`).join('')}</div>`)}
-    ${sec('03', 'Votre projet', 'Quelques lignes suffisent. Nous revenons vers vous pour cadrer le projet.', `
+    ${sec('03', 'Le réseau', 'Quatre pôles, un seul point d’entrée.', `
+      <div class="grid4">${CONNEXION_NODES.map((n, i) => `<div class="tile"><span class="mono">${pad(i + 1)}</span><b>${n.label}</b><p>${n.text}</p></div>`).join('')}</div>`)}
+    ${sec('04', 'Devenir partenaire', 'Quelques lignes suffisent. Nous revenons vers vous pour cadrer le projet.', `
       <form class="split" id="brief">
         <div class="form">
           <div class="field"><label>Vous êtes</label>
@@ -232,6 +244,36 @@ function connexionView() {
       </form>`)}
     ${footer('connexion')}
   </div>`;
+}
+
+function openLightbox(i) {
+  const lb = $('#lightbox');
+  const g = GALLERY[(i + GALLERY.length) % GALLERY.length];
+  lb.dataset.i = (i + GALLERY.length) % GALLERY.length;
+  lb.querySelector('.lb-media').innerHTML = g.type === 'video'
+    ? `<video src="${g.src}" poster="${g.poster}" autoplay loop playsinline controls></video>`
+    : `<img src="${g.src}" alt="Partenariat ML Prestige" />`;
+  lb.classList.add('open');
+  document.body.classList.add('locked');
+}
+
+function closeLightbox() {
+  const lb = $('#lightbox');
+  if (!lb.classList.contains('open')) return;
+  lb.classList.remove('open');
+  lb.querySelector('.lb-media').innerHTML = '';
+  document.body.classList.remove('locked');
+}
+
+let vio;
+function bindGallery() {
+  $$('.gal').forEach(g => g.addEventListener('click', () => openLightbox(Number(g.dataset.i))));
+  vio?.disconnect();
+  vio = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  $$('.gal-video video').forEach(v => vio.observe(v));
 }
 
 function buildSpots() {
@@ -349,7 +391,17 @@ function closeSheet() {
   });
 }
 
+$('#lightbox .lb-close').addEventListener('click', closeLightbox);
+$('#lightbox .lb-bg').addEventListener('click', closeLightbox);
+$$('#lightbox [data-step]').forEach(b => b.addEventListener('click', () => openLightbox(Number($('#lightbox').dataset.i) + Number(b.dataset.step))));
+
 window.addEventListener('keydown', e => {
+  if ($('#lightbox').classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') openLightbox(Number($('#lightbox').dataset.i) + 1);
+    if (e.key === 'ArrowLeft') openLightbox(Number($('#lightbox').dataset.i) - 1);
+    return;
+  }
   if ($('#sheet').classList.contains('open')) {
     if (e.key === 'Escape') closeSheet();
     if (e.key === 'ArrowRight') openSheet(state.sheet + 1);
@@ -434,6 +486,7 @@ function bindAtelier() {
 }
 
 function bindConnexion() {
+  bindGallery();
   $$('#profil .pill').forEach(p => p.addEventListener('click', () => {
     state.profil = p.dataset.id;
     $$('#profil .pill').forEach(x => x.classList.toggle('on', x === p));
@@ -455,6 +508,9 @@ function observe() {
 
 function updatePause() {
   showroom.paused = $('#sheet').classList.contains('open') || window.scrollY > window.innerHeight * 1.1;
+  const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.5));
+  $('#spots').style.opacity = fade;
+  $('#spots').style.visibility = fade < 0.02 ? 'hidden' : 'visible';
   document.body.classList.toggle('scrolled', window.scrollY > 40);
 }
 window.addEventListener('scroll', updatePause, { passive: true });
@@ -462,11 +518,12 @@ window.addEventListener('scroll', updatePause, { passive: true });
 let first = true;
 function route() {
   const hash = location.hash.replace('#/', '').replace('#', '');
-  const key = BRANCHES[hash] ? hash : 'hall';
+  const key = Object.values(BRANCHES).find(b => b.slug === hash)?.key || (BRANCHES[hash] ? hash : 'hall');
   if (key === state.route) return;
   const prev = state.route;
   state.route = key;
   closeSheet();
+  closeLightbox();
   const d = first ? 0.01 : 2.2;
   const hall = $('#hall'), branch = $('#branch');
   const swap = () => {

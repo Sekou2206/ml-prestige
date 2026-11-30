@@ -2,13 +2,17 @@ export const CONFIG = {
   booking: 'https://mlprestige.simplybook.it/v2/',
   instagram: 'https://www.instagram.com/ml.prestige/',
   instagramHandle: '@ml.prestige',
-  email: ''
+  email: 'mlprestigee@yahoo.fr',
+  phones: ['07 64 05 54 03', '06 60 91 65 48'],
+  address: ['9 rue Denis Papin', '77680 Roissy-en-Brie'],
+  maps: 'https://www.google.com/maps/search/?api=1&query=9+rue+Denis+Papin+77680+Roissy-en-Brie'
 };
 
 export const BRANCHES = {
   location: {
     index: '01',
     key: 'location',
+    slug: 'location',
     title: 'Location',
     kicker: 'Véhicules de luxe',
     line: 'Six véhicules d’exception, à essayer ou à louer.',
@@ -21,9 +25,10 @@ export const BRANCHES = {
   atelier: {
     index: '02',
     key: 'atelier',
+    slug: 'atelier',
     title: 'Atelier',
-    kicker: 'Réparation et entretien',
-    line: 'Douze points de contrôle, un seul interlocuteur.',
+    kicker: 'Garage automobile',
+    line: 'Vidange, plaquettes, courroie, pneus. Douze points de contrôle.',
     stats: [
       { v: '12', u: '', l: 'Points de contrôle' },
       { v: '360', u: '°', l: 'Diagnostic' },
@@ -33,9 +38,10 @@ export const BRANCHES = {
   connexion: {
     index: '03',
     key: 'connexion',
-    title: 'Connexion',
+    slug: 'partenariat',
+    title: 'Partenariat',
     kicker: 'Marques, artistes, personnalités',
-    line: 'Nous relions ceux qui font l’image et ceux qui la portent.',
+    line: 'Ils roulent avec nous. Artistes, marques et personnalités nous font confiance.',
     stats: [
       { v: '4', u: '', l: 'Pôles' },
       { v: '1', u: '', l: 'Interlocuteur' },
@@ -85,9 +91,9 @@ export const FORMULAS = [
 ];
 
 export const ATELIER_SPOTS = [
-  { id: 'meca', title: 'Mécanique moteur', text: 'Révision constructeur, vidange, distribution et embrayage, avec pièces d’origine ou équivalentes.' },
+  { id: 'meca', title: 'Mécanique moteur', text: 'Vidange, courroie de distribution, révision constructeur et embrayage, avec pièces d’origine ou équivalentes.' },
   { id: 'optiques', title: 'Optiques', text: 'Rénovation des phares, remplacement des ampoules et réglage du faisceau.' },
-  { id: 'freins', title: 'Freinage', text: 'Disques, plaquettes, liquide et étriers, contrôlés et remplacés à la cote constructeur.' },
+  { id: 'freins', title: 'Freinage', text: 'Plaquettes, disques, liquide et étriers, contrôlés et remplacés à la cote constructeur.' },
   { id: 'pneus', title: 'Pneumatiques', text: 'Pneus haute performance, montage sur jantes de grand diamètre, équilibrage et géométrie.' },
   { id: 'suspension', title: 'Suspension', text: 'Amortisseurs, silentblocs et trains roulants pour retrouver une tenue de route précise.' },
   { id: 'carrosserie', title: 'Carrosserie', text: 'Débosselage sans peinture, retouches, peinture complète et réparation des chocs.' },
@@ -114,3 +120,18 @@ export const CONNEXION_SERVICES = [
 ];
 
 export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus), tonielpro520 (F8 Spider, RS6, RS3), Márcio Meireles (AMG GT), Black Snow (G63).';
+
+export const GALLERY = [
+  { type: 'video', src: './video/v1.mp4', poster: './video/v1.jpg' },
+  { type: 'img', src: './img/partners/p1.jpg' },
+  { type: 'img', src: './img/partners/p2.jpg' },
+  { type: 'img', src: './img/partners/p3.jpg' },
+  { type: 'video', src: './video/v2.mp4', poster: './video/v2.jpg' },
+  { type: 'img', src: './img/partners/p5.jpg' },
+  { type: 'img', src: './img/partners/p4.jpg' },
+  { type: 'img', src: './img/partners/p6.jpg' },
+  { type: 'video', src: './video/v3.mp4', poster: './video/v3.jpg' },
+  { type: 'img', src: './img/partners/p7.jpg' },
+  { type: 'img', src: './img/partners/p8.jpg' },
+  { type: 'img', src: './img/partners/p9.jpg' }
+];

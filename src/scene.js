@@ -4,7 +4,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import gsap from 'gsap';
 
 const PLAT = new THREE.Color('#e7e6e6');
-const PEAR = new THREE.Color('#c5d554');
+const PEAR = new THREE.Color('#cda75c');
 export const CAR_LENGTH = 4.7;
 
 const draco = new DRACOLoader();
