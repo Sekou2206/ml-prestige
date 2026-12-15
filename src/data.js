@@ -34,19 +34,6 @@ export const BRANCHES = {
       { v: '360', u: '°', l: 'Diagnostic' },
       { v: '1', u: '', l: 'Devis détaillé' }
     ]
-  },
-  connexion: {
-    index: '03',
-    key: 'connexion',
-    slug: 'partenariat',
-    title: 'Partenariat',
-    kicker: 'Marques, artistes, personnalités',
-    line: 'Ils roulent avec nous. Artistes, marques et personnalités nous font confiance.',
-    stats: [
-      { v: '4', u: '', l: 'Pôles' },
-      { v: '1', u: '', l: 'Interlocuteur' },
-      { v: '100', u: '%', l: 'Discrétion' }
-    ]
   }
 };
 
