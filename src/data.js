@@ -1,5 +1,6 @@
 export const CONFIG = {
   booking: 'https://mlprestige.simplybook.it/v2/',
+  sms: '+33764055403',
   instagram: 'https://www.instagram.com/ml.prestige/',
   instagramHandle: '@ml.prestige',
   email: 'mlprestigee@yahoo.fr',

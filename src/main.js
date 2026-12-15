@@ -17,7 +17,14 @@ const arrow = '<svg class="arr" viewBox="0 0 28 10" aria-hidden="true"><path d="
 
 const state = { route: null, vehicle: FLEET[0].id, formula: 'jour', chauffeur: false, livraison: false, date: '', services: new Set(), profil: 'Marque', spot: 0, sheet: -1, view: '3d' };
 
-$('#cta-top').href = CONFIG.booking;
+const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+function msg(text = 'Bonjour ML Prestige, je souhaite faire une réservation.') {
+  const t = encodeURIComponent(text);
+  return mobile ? `sms:${CONFIG.sms}?&body=${t}` : `https://wa.me/${CONFIG.sms.replace('+', '')}?text=${t}`;
+}
+const tgt = mobile ? '' : 'target="_blank" rel="noopener"';
+$('#cta-top').href = msg();
+if (mobile) $('#cta-top').removeAttribute('target');
 
 const showroom = new Showroom($('#gl'));
 let viewer = null;
@@ -103,7 +110,7 @@ function footer(current) {
         <nav class="foot-links">
           <a href="#/">Accueil</a>
           <a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a>
-          <a href="${CONFIG.booking}" target="_blank" rel="noopener">Réservation</a>
+          <a href="${msg()}" ${tgt}>Réservation</a>
         </nav>
         <p class="foot-note">© ${new Date().getFullYear()} ML Prestige</p>
       </footer>
@@ -197,7 +204,7 @@ function atelierView() {
           <p class="card-t">Un devis détaillé, ligne par ligne, avant toute intervention.</p>
           <div class="actions">
             <button class="btn primary" type="submit">Envoyer la demande ${arrow}</button>
-            <a class="btn ghost" href="${CONFIG.booking}" target="_blank" rel="noopener">Prendre un créneau</a>
+            <a class="btn ghost" href="${msg('Bonjour ML Prestige, je souhaite prendre un créneau à l’atelier.')}" ${tgt}>Prendre un créneau</a>
           </div>
           <p class="form-note" id="devis-note"></p>
         </aside>
@@ -337,7 +344,7 @@ function openSheet(i) {
           <p class="sh-text">${f.text}</p>
           <dl class="sh-specs">${f.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
           <div class="actions">
-            <a class="btn primary" href="${CONFIG.booking}" target="_blank" rel="noopener">Réserver un essai ${arrow}</a>
+            <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver un essai de la ${f.name}.`)}" ${tgt}>Réserver un essai ${arrow}</a>
             <button class="btn ghost" id="sh-rent">Louer ce véhicule</button>
           </div>
         </div>
@@ -429,7 +436,7 @@ function bindLocation() {
         <div><dt>Tarif</dt><dd>Sur demande</dd></div>
       </dl>
       <div class="actions">
-        <a class="btn primary" href="${CONFIG.booking}" target="_blank" rel="noopener">Réserver ${arrow}</a>
+        <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver la ${f.name}. Formule : ${fo.label}. Départ : ${d}. Options : ${opts.join(', ') || 'aucune'}.`)}" ${tgt}>Réserver ${arrow}</a>
         <a class="btn ghost" href="${CONFIG.instagram}" target="_blank" rel="noopener">Nous écrire</a>
       </div>`;
   };
