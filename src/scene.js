@@ -323,7 +323,7 @@ export class Showroom {
     let rot = p.rot;
     let fov = p.fov;
     if (portrait) {
-      const M = { hall: [11.8, 0.45, 0.62], location: [12, 1.05, 0.62], atelier: [12.2, 1.1, 1.05], connexion: [12.6, 1.35, 0.62] }[base] || [11.4, 0.45, 0.62];
+      const M = { hall: [11.8, 0.45, 0.62], location: [12, 1.05, 0.62], atelier: [15.2, 1.25, 1.05], connexion: [12.6, 1.35, 0.62] }[base] || [11.4, 0.45, 0.62];
       const ang = Math.atan2(p.pos[0], p.pos[2]);
       rot = ang - M[2];
       tgt.set(0, M[1], 0);
