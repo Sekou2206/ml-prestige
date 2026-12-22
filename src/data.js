@@ -1,6 +1,6 @@
 export const CONFIG = {
   booking: 'https://mlprestige.simplybook.it/v2/',
-  sms: '+33764055403',
+  whatsapp: '33660916548',
   instagram: 'https://www.instagram.com/ml.prestige/',
   instagramHandle: '@ml.prestige',
   email: 'mlprestigee@yahoo.fr',
@@ -50,9 +50,9 @@ export const FLEET = [
     specs: [['Moteur', 'V8 720 ch'], ['Places', '2'], ['Essai', '20 min']]
   },
   {
-    id: 'amggt', short: 'AMG GT', name: 'Mercedes AMG GT Coupé', cat: 'Coupé sport', img: './img/fleet/amg-gt.jpg', model: './models/fleet/amggt.glb',
-    text: 'Un V8 biturbo de 4,0 litres, une direction précise et une ligne qui ne passe pas inaperçue. La performance sans renoncer au raffinement.',
-    specs: [['Moteur', 'V8 4,0 L biturbo'], ['Places', '2'], ['Essai', '20 min']]
+    id: 'huracan', short: 'HURACÁN', name: 'Lamborghini Huracán EVO Spyder', cat: 'Cabriolet', img: './img/fleet/huracan.jpg', model: './models/fleet/huracan.glb',
+    text: 'Un V10 atmosphérique de 5,2 litres, un toit qui s’ouvre en quelques secondes et une robe jaune qui ne passe pas inaperçue. La Lamborghini à vivre cheveux au vent.',
+    specs: [['Moteur', 'V10 640 ch'], ['Places', '2'], ['Essai', '20 min']]
   },
   {
     id: 'g63', short: 'G63', name: 'Mercedes Classe G63', cat: 'Tout terrain de luxe', img: './img/fleet/g63.jpg', model: './models/fleet/g63.glb',
@@ -107,7 +107,7 @@ export const CONNEXION_SERVICES = [
   { title: 'Accueil VIP', text: 'Prise en charge à l’aéroport, déplacements sur place, confidentialité totale.' }
 ];
 
-export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus), tonielpro520 (F8 Spider, RS6, RS3), Márcio Meireles (AMG GT), Black Snow (G63).';
+export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3), Black Snow (G63).';
 
 export const GALLERY = [
   { type: 'video', src: './video/v1.mp4', poster: './video/v1.jpg' },

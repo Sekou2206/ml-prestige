@@ -36,7 +36,7 @@ button, select { font: inherit; color: inherit; background: none; border: 0; cur
 #word span { font-family: var(--display); font-size: clamp(80px, 15vw, 260px); letter-spacing: 0.02em; line-height: 1; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025)); -webkit-background-clip: text; background-clip: text; }
 
 #loader { position: fixed; inset: 0; z-index: 100; background: var(--black); display: grid; place-content: center; justify-items: center; gap: 28px; }
-.loader-mono { width: 110px; }
+.loader-mono { width: min(300px, 70vw); height: auto; }
 .loader-bar { width: 160px; height: 1px; background: var(--line); overflow: hidden; }
 .loader-bar i { display: block; height: 100%; background: var(--pear); transform-origin: left; transform: scaleX(0); transition: transform .3s; }
 #curtain { position: fixed; inset: 0; z-index: 60; background: var(--black); opacity: 0; pointer-events: none; }

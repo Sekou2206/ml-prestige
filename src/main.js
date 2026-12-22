@@ -17,14 +17,12 @@ const arrow = '<svg class="arr" viewBox="0 0 28 10" aria-hidden="true"><path d="
 
 const state = { route: null, vehicle: FLEET[0].id, formula: 'jour', chauffeur: false, livraison: false, date: '', services: new Set(), profil: 'Marque', spot: 0, sheet: -1, view: '3d' };
 
-const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
 function msg(text = 'Bonjour ML Prestige, je souhaite faire une réservation.') {
   const t = encodeURIComponent(text);
-  return mobile ? `sms:${CONFIG.sms}?&body=${t}` : `https://wa.me/${CONFIG.sms.replace('+', '')}?text=${t}`;
+  return `https://wa.me/${CONFIG.whatsapp}?text=${t}`;
 }
-const tgt = mobile ? '' : 'target="_blank" rel="noopener"';
+const tgt = 'target="_blank" rel="noopener"';
 $('#cta-top').href = msg();
-if (mobile) $('#cta-top').removeAttribute('target');
 
 const showroom = new Showroom($('#gl'));
 let viewer = null;
@@ -344,7 +342,7 @@ function openSheet(i) {
           <p class="sh-text">${f.text}</p>
           <dl class="sh-specs">${f.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
           <div class="actions">
-            <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver un essai de la ${f.name}.`)}" ${tgt}>Réserver un essai ${arrow}</a>
+            <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver la ${f.name}.`)}" ${tgt}>Réserver ${arrow}</a>
             <button class="btn ghost" id="sh-rent">Louer ce véhicule</button>
           </div>
         </div>
