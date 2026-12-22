@@ -222,6 +222,7 @@ export class Showroom {
       vitrage: [0, H * 0.78, L * 0.17],
       interieur: [W * 0.28, H * 0.66, -L * 0.04],
       clim: [-W * 0.2, H * 0.6, L * 0.2],
+      fap: [-W * 0.3, H * 0.16, -L * 0.2],
       diagnostic: [W * 0.08, H * 0.56, L * 0.06],
       echappement: [W * 0.35, H * 0.14, -L * 0.44],
       esthetique: [0, H * 0.99, -L * 0.18]
@@ -343,6 +344,11 @@ export class Showroom {
 
     this.spin.auto = this.reduced || portrait ? 0 : mode === 'hall' ? 0.035 : mode === 'location' ? 0.05 : mode === 'connexion' ? 0.03 : 0;
 
+    const light = mode === 'atelier';
+    if (this.edgeMat) { this.edgeMat.color.set(light ? '#0a0a0b' : PLAT); this.edgeMat.opacity = light ? 0.32 : 0.22; }
+    this.beam.material.color.set(light ? PEAR : PLAT);
+    this.beam.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    this.beam.material.needsUpdate = true;
     if (mode === 'atelier') { this.finishEdges?.(); this.runScan(); }
     else if (this.scan.s > -10) this.clearScan();
 

@@ -6,7 +6,7 @@ import './style.css';
 import gsap from 'gsap';
 import { Showroom } from './scene.js';
 import { CarViewer } from './viewer.js';
-import { CONFIG, BRANCHES, FLEET, FORMULAS, ATELIER_SPOTS, CONNEXION_NODES, CONNEXION_SERVICES, CREDITS, GALLERY } from './data.js';
+import { CONFIG, BRANCHES, FLEET, FORMULAS, ATELIER_SPOTS, CONNEXION_NODES, CONNEXION_SERVICES, CREDITS, GALLERY, PRESTATIONS, LOC_SERVICES } from './data.js';
 
 gsap.ticker.lagSmoothing(0);
 
@@ -15,7 +15,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const pad = n => String(n).padStart(2, '0');
 const arrow = '<svg class="arr" viewBox="0 0 28 10" aria-hidden="true"><path d="M0 5h26M22 1l4 4-4 4" /></svg>';
 
-const state = { route: null, vehicle: FLEET[0].id, formula: 'jour', chauffeur: false, livraison: false, date: '', services: new Set(), profil: 'Marque', spot: 0, sheet: -1, view: '3d' };
+const state = { route: null, vehicle: FLEET[0].id, formula: 'jour', presta: 'seule', date: '', services: new Set(), profil: 'Marque', spot: 0, sheet: -1, view: '3d' };
 
 function msg(text = 'Bonjour ML Prestige, je souhaite faire une réservation.') {
   const t = encodeURIComponent(text);
@@ -55,6 +55,7 @@ function buildChoices() {
 }
 
 function stats(b) {
+  if (!b.stats?.length) return '';
   return `<div class="stats">${b.stats.map(s => `<div><b>${s.v}<small>${s.u}</small></b><span>${s.l}</span></div>`).join('')}</div>`;
 }
 
@@ -64,7 +65,7 @@ function hero(b, foot) {
     <div class="b-head">
       <p class="kicker">${b.index} · ${b.kicker}</p>
       <h1 class="b-title">${b.title}</h1>
-      <p class="b-line">${b.line}</p>
+      ${b.line ? `<p class="b-line">${b.line}</p>` : ''}
     </div>
     <div class="b-foot">${foot || stats(b)}</div>
     <button class="b-cue" type="button" aria-label="Faire défiler"><span>Faites défiler</span><i></i></button>
@@ -121,7 +122,7 @@ function locationView() {
   const b = BRANCHES.location;
   return `${hero(b)}
   <div class="b-body">
-    ${sec('01', 'La collection', 'Six modèles disponibles à l’essai et à la location. Ouvrez une fiche pour faire tourner le véhicule à 360°.', `
+    ${sec('01', 'La collection', 'Ouvrez une fiche pour faire tourner le véhicule à 360°.', `
       <div class="fleet">
         ${FLEET.map((f, i) => `
           <button class="car" data-i="${i}">
@@ -143,17 +144,16 @@ function locationView() {
             <div class="pills" id="formulas">${FORMULAS.map(f => `<button class="pill ${f.id === state.formula ? 'on' : ''}" data-id="${f.id}">${f.label}</button>`).join('')}</div>
           </div>
           <div class="field"><label for="date">Date de départ</label><input type="date" id="date" value="${state.date}" /></div>
-          <div class="field"><label>Options</label>
-            <div class="toggles">
-              <button class="toggle ${state.chauffeur ? 'on' : ''}" data-t="chauffeur"><i></i>Avec chauffeur</button>
-              <button class="toggle ${state.livraison ? 'on' : ''}" data-t="livraison"><i></i>Livraison à l’adresse de votre choix</button>
-            </div>
+          <div class="field"><label>Prestation</label>
+            <div class="pills" id="prestas">${PRESTATIONS.map(p => `<button class="pill ${p.id === state.presta ? 'on' : ''}" data-id="${p.id}">${p.label}</button>`).join('')}</div>
           </div>
         </div>
         <aside class="card" id="summary"></aside>
       </div>`)}
-    ${sec('03', 'Comment ça se passe', '', steps([
-      ['Vous choisissez', 'Véhicule, formule et options.'],
+    ${sec('03', 'Nos prestations', 'Au delà de la location, nous vous accompagnons sur la route et sur vos projets.', `
+      <div class="grid2">${LOC_SERVICES.map((s, i) => `<div class="tile big"><span class="mono">${pad(i + 1)}</span><b>${s.title}</b><p>${s.text}</p><a class="btn ghost" href="${msg(`Bonjour ML Prestige, je souhaite des informations sur la ${s.title.toLowerCase()}.`)}" ${tgt}>Demander ${arrow}</a></div>`).join('')}</div>`)}
+    ${sec('04', 'Comment ça se passe', '', steps([
+      ['Vous choisissez', 'Véhicule, formule et prestation.'],
       ['Nous confirmons', 'Disponibilité, tarif et conditions par écrit.'],
       ['Remise des clés', 'En main propre, avec présentation du véhicule.'],
       ['Vous profitez', 'Un contact direct pendant toute la location.']
@@ -177,7 +177,7 @@ function atelierView() {
   <div class="b-body">
     ${sec('01', 'Nos prestations', 'Chaque point du scanner correspond à un pôle de l’atelier. Touchez une prestation pour la retrouver sur le véhicule.', `
       <div class="grid4">
-        ${ATELIER_SPOTS.map((s, i) => `<button class="tile" data-i="${i}"><span class="mono">${pad(i + 1)}</span><b>${s.title}</b><p>${s.text}</p></button>`).join('')}
+        ${ATELIER_SPOTS.map((s, i) => `<button class="tile" data-i="${i}">${s.img ? `<img class="tile-img" src="${s.img}" alt="${s.title}" loading="lazy" />` : ''}<span class="mono">${pad(i + 1)}</span><b>${s.title}</b><p>${s.text}</p></button>`).join('')}
       </div>`)}
     ${sec('02', 'Le protocole', '', steps([
       ['Diagnostic', 'Contrôle complet et photos à l’appui.'],
@@ -421,7 +421,7 @@ function bindLocation() {
   const summary = () => {
     const f = FLEET.find(x => x.id === state.vehicle);
     const fo = FORMULAS.find(x => x.id === state.formula);
-    const opts = [state.chauffeur && 'Avec chauffeur', state.livraison && 'Livraison'].filter(Boolean);
+    const pr = PRESTATIONS.find(x => x.id === state.presta);
     const d = state.date ? new Date(state.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : 'À définir';
     $('#summary').innerHTML = `
       <span class="card-k">Votre sélection</span>
@@ -430,11 +430,11 @@ function bindLocation() {
       <dl class="card-list">
         <div><dt>Formule</dt><dd>${fo.label}</dd></div>
         <div><dt>Départ</dt><dd>${d}</dd></div>
-        <div><dt>Options</dt><dd>${opts.join(', ') || 'Aucune'}</dd></div>
+        <div><dt>Prestation</dt><dd>${pr.label}</dd></div>
         <div><dt>Tarif</dt><dd>Sur demande</dd></div>
       </dl>
       <div class="actions">
-        <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver la ${f.name}. Formule : ${fo.label}. Départ : ${d}. Options : ${opts.join(', ') || 'aucune'}.`)}" ${tgt}>Réserver ${arrow}</a>
+        <a class="btn primary" href="${msg(`Bonjour ML Prestige, je souhaite réserver la ${f.name}. Formule : ${fo.label}. Départ : ${d}. Prestation : ${pr.label}.`)}" ${tgt}>Réserver ${arrow}</a>
         <a class="btn ghost" href="${CONFIG.instagram}" target="_blank" rel="noopener">Nous écrire</a>
       </div>`;
   };
@@ -451,9 +451,9 @@ function bindLocation() {
     $$('#formulas .pill').forEach(x => x.classList.toggle('on', x === p));
     summary();
   }));
-  $$('.toggle').forEach(t => t.addEventListener('click', () => {
-    state[t.dataset.t] = !state[t.dataset.t];
-    t.classList.toggle('on', state[t.dataset.t]);
+  $$('#prestas .pill').forEach(p => p.addEventListener('click', () => {
+    state.presta = p.dataset.id;
+    $$('#prestas .pill').forEach(x => x.classList.toggle('on', x === p));
     summary();
   }));
   $('#date').addEventListener('change', e => { state.date = e.target.value; summary(); });
@@ -523,7 +523,7 @@ window.addEventListener('scroll', updatePause, { passive: true });
 let first = true;
 function route() {
   const hash = location.hash.replace('#/', '').replace('#', '');
-  const key = Object.values(BRANCHES).find(b => b.slug === hash)?.key || (BRANCHES[hash] ? hash : 'hall');
+  const key = Object.values(BRANCHES).find(b => b.slug === hash)?.key || (BRANCHES[hash] ? hash : 'location');
   if (key === state.route) return;
   const prev = state.route;
   state.route = key;

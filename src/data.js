@@ -16,12 +16,8 @@ export const BRANCHES = {
     slug: 'location',
     title: 'Location',
     kicker: 'Véhicules de luxe',
-    line: 'Six véhicules d’exception, à essayer ou à louer.',
-    stats: [
-      { v: '6', u: '', l: 'Véhicules' },
-      { v: '4', u: '', l: 'Formules' },
-      { v: '20', u: 'min', l: 'Essai découverte' }
-    ]
+    line: '',
+    stats: []
   },
   atelier: {
     index: '02',
@@ -29,9 +25,9 @@ export const BRANCHES = {
     slug: 'atelier',
     title: 'Atelier',
     kicker: 'Garage automobile',
-    line: 'Vidange, plaquettes, courroie, pneus. Douze points de contrôle.',
+    line: 'Vidange, freinage, pneus, diagnostic. Spécialiste du filtre à particules.',
     stats: [
-      { v: '12', u: '', l: 'Points de contrôle' },
+      { v: '13', u: '', l: 'Prestations' },
       { v: '360', u: '°', l: 'Diagnostic' },
       { v: '1', u: '', l: 'Devis détaillé' }
     ]
@@ -42,33 +38,69 @@ export const FLEET = [
   {
     id: 'urus', short: 'URUS', name: 'Lamborghini Urus', cat: 'SUV de prestige', img: './img/fleet/urus.jpg', model: './models/fleet/urus.glb',
     text: 'Un SUV au caractère de supercar. Le V8 biturbo délivre une accélération franche, l’habitacle reste confortable à chaque kilomètre.',
-    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Essai', '20 min']]
+    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Boîte', 'Automatique']]
   },
   {
     id: 'f8', short: 'F8', name: 'Ferrari F8 Spider', cat: 'Cabriolet', img: './img/fleet/f8-spider.jpg', model: './models/fleet/f8.glb',
     text: 'Le toit s’efface, les 720 chevaux restent. Une Ferrari faite pour l’émotion, agile et parfaitement équilibrée.',
-    specs: [['Moteur', 'V8 720 ch'], ['Places', '2'], ['Essai', '20 min']]
+    specs: [['Moteur', 'V8 720 ch'], ['Places', '2'], ['Boîte', 'Automatique']]
   },
   {
     id: 'huracan', short: 'HURACÁN', name: 'Lamborghini Huracán EVO Spyder', cat: 'Cabriolet', img: './img/fleet/huracan.jpg', model: './models/fleet/huracan.glb',
     text: 'Un V10 atmosphérique de 5,2 litres, un toit qui s’ouvre en quelques secondes et une robe jaune qui ne passe pas inaperçue. La Lamborghini à vivre cheveux au vent.',
-    specs: [['Moteur', 'V10 640 ch'], ['Places', '2'], ['Essai', '20 min']]
+    specs: [['Moteur', 'V10 640 ch'], ['Places', '2'], ['Boîte', 'Automatique']]
   },
   {
     id: 'g63', short: 'G63', name: 'Mercedes Classe G63', cat: 'Tout terrain de luxe', img: './img/fleet/g63.jpg', model: './models/fleet/g63.glb',
     text: 'Silhouette iconique, V8 biturbo et finitions haut de gamme. Une présence unique, en ville comme sur la route.',
-    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Essai', '20 min']]
+    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Boîte', 'Automatique']]
   },
   {
     id: 'rs6', short: 'RS6', name: 'Audi RS6', cat: 'Break sportif', img: './img/fleet/rs6.jpg', model: './models/fleet/rs6.glb',
     text: 'L’espace d’un break, la puissance d’une sportive. Le choix idéal pour voyager vite et bien.',
-    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Essai', '20 min']]
+    specs: [['Moteur', 'V8 biturbo'], ['Places', '5'], ['Boîte', 'Automatique']]
   },
   {
     id: 'rs3', short: 'RS3', name: 'Audi RS3', cat: 'Compacte sportive', img: './img/fleet/rs3.jpg', model: './models/fleet/rs3.glb',
     text: 'Cinq cylindres 2,5 TFSI de 400 chevaux, transmission quattro et 0 à 100 km/h en 3,8 secondes.',
-    specs: [['Moteur', '2,5 TFSI 400 ch'], ['0 à 100', '3,8 s'], ['Essai', '20 min']]
+    specs: [['Moteur', '2,5 TFSI 400 ch'], ['0 à 100', '3,8 s'], ['Places', '5']]
+  },
+  {
+    id: 'classev', short: 'CLASSE V', name: 'Mercedes Classe V', cat: 'Van VIP', img: './img/fleet/classev.jpg', model: './models/fleet/classev.glb',
+    text: 'Le salon roulant pour vos transferts, mariages et déplacements en groupe. Sièges cuir, vitres teintées et confort de première classe.',
+    specs: [['Places', '7'], ['Boîte', 'Automatique'], ['Chauffeur', 'En option']]
+  },
+  {
+    id: 'sprinter', short: 'SPRINTER', name: 'Mercedes Sprinter', cat: 'Utilitaire', img: './img/fleet/sprinter.jpg', model: './models/fleet/sprinter.glb',
+    text: 'Grand volume et conduite facile pour vos déménagements, transports de matériel et tournages.',
+    specs: [['Catégorie', 'Grand volume'], ['Places', '3'], ['Permis', 'B']]
+  },
+  {
+    id: 'golf', short: 'GOLF', name: 'Volkswagen Golf', cat: 'Citadine', img: './img/fleet/golf.jpg', model: './models/fleet/golf.glb',
+    text: 'La compacte de référence, agile en ville et confortable sur autoroute.',
+    specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
+  },
+  {
+    id: 'p308', short: '308', name: 'Peugeot 308', cat: 'Citadine', img: './img/fleet/p308.jpg', model: './models/fleet/p308.glb',
+    text: 'Design affûté et habitacle soigné. La citadine élégante pour tous les jours.',
+    specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
+  },
+  {
+    id: 'clio', short: 'CLIO', name: 'Renault Clio 6', cat: 'Citadine', img: './img/fleet/clio.jpg', model: './models/fleet/clio.glb',
+    text: 'La toute nouvelle Clio, compacte et économique, idéale pour vos trajets en ville.',
+    specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
   }
+];
+
+export const PRESTATIONS = [
+  { id: 'seule', label: 'Location seule' },
+  { id: 'chauffeur', label: 'Avec chauffeur' },
+  { id: 'clip', label: 'Clip et tournage' }
+];
+
+export const LOC_SERVICES = [
+  { title: 'Service avec chauffeur', text: 'Un chauffeur en tenue prend le volant pour vos déplacements, vos soirées, vos transferts aéroport et vos mariages. Vous profitez du trajet, nous gérons la route.' },
+  { title: 'Prestation clip et tournage', text: 'Véhicules mis à disposition pour vos clips, shootings et tournages, livrés propres et préparés, avec un référent ML Prestige sur le plateau.' }
 ];
 
 export const FORMULAS = [
@@ -79,18 +111,19 @@ export const FORMULAS = [
 ];
 
 export const ATELIER_SPOTS = [
-  { id: 'meca', title: 'Mécanique moteur', text: 'Vidange, courroie de distribution, révision constructeur et embrayage, avec pièces d’origine ou équivalentes.' },
-  { id: 'optiques', title: 'Optiques', text: 'Rénovation des phares, remplacement des ampoules et réglage du faisceau.' },
-  { id: 'freins', title: 'Freinage', text: 'Plaquettes, disques, liquide et étriers, contrôlés et remplacés à la cote constructeur.' },
-  { id: 'pneus', title: 'Pneumatiques', text: 'Pneus haute performance, montage sur jantes de grand diamètre, équilibrage et géométrie.' },
-  { id: 'suspension', title: 'Suspension', text: 'Amortisseurs, silentblocs et trains roulants pour retrouver une tenue de route précise.' },
-  { id: 'carrosserie', title: 'Carrosserie', text: 'Débosselage sans peinture, retouches, peinture complète et réparation des chocs.' },
-  { id: 'vitrage', title: 'Vitrage', text: 'Réparation d’impacts, remplacement de vitrage et pose de films teintés.' },
-  { id: 'interieur', title: 'Sellerie et intérieur', text: 'Nettoyage en profondeur, soin et rénovation des cuirs, alcantara et plastiques.' },
-  { id: 'clim', title: 'Climatisation', text: 'Recharge, désinfection du circuit et contrôle d’étanchéité.' },
-  { id: 'diagnostic', title: 'Diagnostic électronique', text: 'Lecture des calculateurs, effacement des défauts et mises à jour logicielles.' },
-  { id: 'echappement', title: 'Échappement', text: 'Contrôle de ligne, silencieux, sondes et catalyseur.' },
-  { id: 'esthetique', title: 'Préparation esthétique', text: 'Polissage, correction de vernis, protection céramique et film de protection.' }
+  { id: 'fap', img: './img/atelier/fap.jpg', title: 'Filtre à particules', text: 'Notre spécialité. Diagnostic, nettoyage, régénération et remplacement du FAP, contrôle de la vanne EGR.' },
+  { id: 'meca', img: './img/atelier/meca.jpg', title: 'Mécanique moteur', text: 'Vidange, courroie de distribution, révision constructeur et embrayage, avec pièces d’origine ou équivalentes.' },
+  { id: 'optiques', img: './img/atelier/optiques.jpg', title: 'Optiques', text: 'Rénovation des phares, remplacement des ampoules et réglage du faisceau.' },
+  { id: 'freins', img: './img/atelier/freins.jpg', title: 'Freinage', text: 'Plaquettes, disques, liquide et étriers, contrôlés et remplacés à la cote constructeur.' },
+  { id: 'pneus', img: './img/atelier/pneus.jpg', title: 'Pneumatiques', text: 'Pneus haute performance, montage sur jantes de grand diamètre, équilibrage et géométrie.' },
+  { id: 'suspension', img: './img/atelier/suspension.jpg', title: 'Suspension', text: 'Amortisseurs, silentblocs et trains roulants pour retrouver une tenue de route précise.' },
+  { id: 'carrosserie', img: './img/atelier/carrosserie.jpg', title: 'Carrosserie', text: 'Débosselage sans peinture, retouches, peinture complète et réparation des chocs.' },
+  { id: 'vitrage', img: './img/atelier/vitrage.jpg', title: 'Vitrage', text: 'Réparation d’impacts, remplacement de vitrage et pose de films teintés.' },
+  { id: 'interieur', img: './img/atelier/interieur.jpg', title: 'Sellerie et intérieur', text: 'Nettoyage en profondeur, soin et rénovation des cuirs, alcantara et plastiques.' },
+  { id: 'clim', img: './img/atelier/clim.jpg', title: 'Climatisation', text: 'Recharge, désinfection du circuit et contrôle d’étanchéité.' },
+  { id: 'diagnostic', img: './img/atelier/diagnostic.jpg', title: 'Diagnostic électronique', text: 'Lecture des calculateurs, effacement des défauts et mises à jour logicielles.' },
+  { id: 'echappement', img: './img/atelier/echappement.jpg', title: 'Échappement', text: 'Contrôle de ligne, silencieux, sondes et catalyseur.' },
+  { id: 'esthetique', img: './img/atelier/esthetique.jpg', title: 'Préparation esthétique', text: 'Polissage, correction de vernis, protection céramique et film de protection.' }
 ];
 
 export const CONNEXION_NODES = [
@@ -107,7 +140,7 @@ export const CONNEXION_SERVICES = [
   { title: 'Accueil VIP', text: 'Prise en charge à l’aéroport, déplacements sur place, confidentialité totale.' }
 ];
 
-export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3), Black Snow (G63).';
+export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3, Clio, Sprinter), Black Snow (G63), kevin (308), ItsDiyor (Golf), Mona x Supercars (Classe V). Photos atelier : Pexels.';
 
 export const GALLERY = [
   { type: 'video', src: './video/v1.mp4', poster: './video/v1.jpg' },
