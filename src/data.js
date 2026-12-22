@@ -46,7 +46,7 @@ export const FLEET = [
     specs: [['Moteur', 'V8 720 ch'], ['Places', '2'], ['Boîte', 'Automatique']]
   },
   {
-    id: 'huracan', short: 'HURACÁN', name: 'Lamborghini Huracán EVO Spyder', cat: 'Cabriolet', img: './img/fleet/huracan.jpg', model: './models/fleet/huracan.glb',
+    id: 'huracan', short: 'HURACÁN', name: 'Lamborghini Huracán EVO Spyder', cat: 'Cabriolet', img: './img/fleet/huracan-photo.jpg', alt: './img/fleet/huracan.jpg', model: './models/fleet/huracan.glb',
     text: 'Un V10 atmosphérique de 5,2 litres, un toit qui s’ouvre en quelques secondes et une robe jaune qui ne passe pas inaperçue. La Lamborghini à vivre cheveux au vent.',
     specs: [['Moteur', 'V10 640 ch'], ['Places', '2'], ['Boîte', 'Automatique']]
   },
@@ -66,27 +66,27 @@ export const FLEET = [
     specs: [['Moteur', '2,5 TFSI 400 ch'], ['0 à 100', '3,8 s'], ['Places', '5']]
   },
   {
-    id: 'classev', short: 'CLASSE V', name: 'Mercedes Classe V', cat: 'Van VIP', img: './img/fleet/classev.jpg', model: './models/fleet/classev.glb',
+    id: 'classev', short: 'CLASSE V', name: 'Mercedes Classe V', cat: 'Van VIP', img: './img/fleet/classev-photo.jpg', alt: './img/fleet/classev.jpg', model: './models/fleet/classev.glb',
     text: 'Le salon roulant pour vos transferts, mariages et déplacements en groupe. Sièges cuir, vitres teintées et confort de première classe.',
     specs: [['Places', '7'], ['Boîte', 'Automatique'], ['Chauffeur', 'En option']]
   },
   {
-    id: 'sprinter', short: 'SPRINTER', name: 'Mercedes Sprinter', cat: 'Utilitaire', img: './img/fleet/sprinter.jpg', model: './models/fleet/sprinter.glb',
+    id: 'sprinter', short: 'SPRINTER', name: 'Mercedes Sprinter', cat: 'Utilitaire', img: './img/fleet/sprinter-photo.jpg', alt: './img/fleet/sprinter.jpg', model: './models/fleet/sprinter.glb',
     text: 'Grand volume et conduite facile pour vos déménagements, transports de matériel et tournages.',
     specs: [['Catégorie', 'Grand volume'], ['Places', '3'], ['Permis', 'B']]
   },
   {
-    id: 'golf', short: 'GOLF', name: 'Volkswagen Golf', cat: 'Citadine', img: './img/fleet/golf.jpg', model: './models/fleet/golf.glb',
+    id: 'golf', short: 'GOLF', name: 'Volkswagen Golf', cat: 'Citadine', img: './img/fleet/golf-photo.jpg', alt: './img/fleet/golf.jpg', model: './models/fleet/golf.glb',
     text: 'La compacte de référence, agile en ville et confortable sur autoroute.',
     specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
   },
   {
-    id: 'p308', short: '308', name: 'Peugeot 308', cat: 'Citadine', img: './img/fleet/p308.jpg', model: './models/fleet/p308.glb',
+    id: 'p308', short: '308', name: 'Peugeot 308', cat: 'Citadine', img: './img/fleet/p308-photo.jpg', alt: './img/fleet/p308.jpg', model: './models/fleet/p308.glb',
     text: 'Design affûté et habitacle soigné. La citadine élégante pour tous les jours.',
     specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
   },
   {
-    id: 'clio', short: 'CLIO', name: 'Renault Clio 6', cat: 'Citadine', img: './img/fleet/clio.jpg', model: './models/fleet/clio.glb',
+    id: 'clio', short: 'CLIO', name: 'Renault Clio 6', cat: 'Citadine', img: './img/fleet/clio-photo.jpg', alt: './img/fleet/clio.jpg', model: './models/fleet/clio.glb',
     text: 'La toute nouvelle Clio, compacte et économique, idéale pour vos trajets en ville.',
     specs: [['Places', '5'], ['Portes', '5'], ['Permis', 'B']]
   }
@@ -140,7 +140,7 @@ export const CONNEXION_SERVICES = [
   { title: 'Accueil VIP', text: 'Prise en charge à l’aéroport, déplacements sur place, confidentialité totale.' }
 ];
 
-export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3, Clio, Sprinter), Black Snow (G63), kevin (308), ItsDiyor (Golf), Mona x Supercars (Classe V). Photos atelier : Pexels.';
+export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3, Clio, Sprinter), Black Snow (G63), kevin (308), ItsDiyor (Golf), Mona x Supercars (Classe V). Photos : Pexels (atelier, Huracán) et Wikimedia Commons sous CC BY-SA 4.0 par Alexander Migl (Clio), A.BourgeoisP (308), Vauxford (Golf), Calreyn88 (Classe V), Ethan Llamas (Sprinter), détourées.';
 
 export const GALLERY = [
   { type: 'video', src: './video/v1.mp4', poster: './video/v1.jpg' },
