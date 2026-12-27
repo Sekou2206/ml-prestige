@@ -66,14 +66,15 @@ export const FLEET = [
     specs: [['Moteur', '2,5 TFSI 400 ch'], ['0 à 100', '3,8 s'], ['Places', '5']]
   },
   {
-    id: 'classev', short: 'CLASSE V', name: 'Mercedes Classe V', cat: 'Van VIP', img: './img/fleet/classev-photo.jpg', alt: './img/fleet/classev.jpg', model: './models/fleet/classev.glb',
+    id: 'classev', short: 'CLASSE V', name: 'Mercedes Classe V', cat: 'Van de prestige', img: './img/fleet/classev-photo.jpg', alt: './img/fleet/classev.jpg', model: './models/fleet/classev.glb',
     text: 'Le salon roulant pour vos transferts, mariages et déplacements en groupe. Sièges cuir, vitres teintées et confort de première classe.',
     specs: [['Places', '7'], ['Boîte', 'Automatique'], ['Chauffeur', 'En option']]
   },
   {
-    id: 'sprinter', short: 'SPRINTER', name: 'Mercedes Sprinter', cat: 'Utilitaire', img: './img/fleet/sprinter-photo.jpg', alt: './img/fleet/sprinter.jpg', model: './models/fleet/sprinter.glb',
-    text: 'Grand volume et conduite facile pour vos déménagements, transports de matériel et tournages.',
-    specs: [['Catégorie', 'Grand volume'], ['Places', '3'], ['Permis', 'B']]
+    id: 'sprinter', short: 'VAN VIP', name: 'Mercedes Sprinter VIP', cat: 'Van VIP', img: './img/fleet/sprinter-photo.jpg', model: './models/fleet/sprinter.glb',
+    gallery: ['./img/fleet/sprinter-photo.jpg', './img/fleet/sprinter-nuit.jpg', './img/fleet/sprinter-int1.jpg', './img/fleet/sprinter-int2.jpg', './img/fleet/sprinter.jpg'],
+    text: 'Un salon privé sur roues : fauteuils en cuir capitonné, grand écran, ciel étoilé et éclairage d’ambiance. Idéal pour vos soirées, transferts et événements, avec chauffeur.',
+    specs: [['Sièges', 'Cuir capitonné'], ['Écran', 'TV intégrée'], ['Chauffeur', 'En option']]
   },
   {
     id: 'golf', short: 'GOLF', name: 'Volkswagen Golf', cat: 'Citadine', img: './img/fleet/golf-photo.jpg', alt: './img/fleet/golf.jpg', model: './models/fleet/golf.glb',
@@ -112,7 +113,7 @@ export const FORMULAS = [
 
 export const ATELIER_SPOTS = [
   { id: 'fap', img: './img/atelier/fap.jpg', title: 'Filtre à particules', text: 'Notre spécialité. Diagnostic, nettoyage, régénération et remplacement du FAP, contrôle de la vanne EGR.' },
-  { id: 'meca', img: './img/atelier/meca.jpg', title: 'Mécanique moteur', text: 'Vidange, courroie de distribution, révision constructeur et embrayage, avec pièces d’origine ou équivalentes.' },
+  { id: 'meca', img: './img/atelier/meca.jpg', title: 'Garage moteur', text: 'Vidange, courroie de distribution, révision constructeur et embrayage, avec pièces d’origine ou équivalentes.' },
   { id: 'optiques', img: './img/atelier/optiques.jpg', title: 'Optiques', text: 'Rénovation des phares, remplacement des ampoules et réglage du faisceau.' },
   { id: 'freins', img: './img/atelier/freins.jpg', title: 'Freinage', text: 'Plaquettes, disques, liquide et étriers, contrôlés et remplacés à la cote constructeur.' },
   { id: 'pneus', img: './img/atelier/pneus.jpg', title: 'Pneumatiques', text: 'Pneus haute performance, montage sur jantes de grand diamètre, équilibrage et géométrie.' },
@@ -140,7 +141,7 @@ export const CONNEXION_SERVICES = [
   { title: 'Accueil VIP', text: 'Prise en charge à l’aéroport, déplacements sur place, confidentialité totale.' }
 ];
 
-export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3, Clio, Sprinter), Black Snow (G63), kevin (308), ItsDiyor (Golf), Mona x Supercars (Classe V). Photos : Pexels (atelier, Huracán) et Wikimedia Commons sous CC BY-SA 4.0 par Alexander Migl (Clio), A.BourgeoisP (308), Vauxford (Golf), Calreyn88 (Classe V), Ethan Llamas (Sprinter), détourées.';
+export const CREDITS = 'Modèles 3D sous licence CC BY 4.0 : Ddiaz Design (Urus, Huracán EVO Spyder), tonielpro520 (F8 Spider, RS6, RS3, Clio, Sprinter), Black Snow (G63), kevin (308), ItsDiyor (Golf), Mona x Supercars (Classe V). Photos : Pexels (atelier) et Wikimedia Commons sous CC BY-SA 4.0 par Alexander Migl (Clio), A.BourgeoisP (308), Vauxford (Golf), Calreyn88 (Classe V), détourées, plaques floutées.';
 
 export const GALLERY = [
   { type: 'video', src: './video/v1.mp4', poster: './video/v1.jpg' },

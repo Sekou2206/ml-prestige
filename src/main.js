@@ -312,9 +312,11 @@ showroom.onFrame(() => {
   });
 });
 
+let sheetGo = () => {};
 function openSheet(i) {
   state.sheet = (i + FLEET.length) % FLEET.length;
   const f = FLEET[state.sheet];
+  const pics = f.gallery || [f.img, f.alt].filter(Boolean);
   const sheet = $('#sheet');
   const fresh = !sheet.classList.contains('open');
   sheet.innerHTML = `
@@ -327,8 +329,11 @@ function openSheet(i) {
         <div class="sh-load" id="sh-load">Chargement</div>
         <div class="sh-thumbs">
           <button class="th th-3d ${state.view === '3d' ? 'on' : ''}" data-v="3d"><span>360°</span></button>
-          ${[f.img, f.alt].filter(Boolean).map((src, k) => `<button class="th ${state.view === 'photo' && k === 0 ? 'on' : ''}" data-v="photo" data-src="${src}"><img src="${src}" alt="Photo ${k + 1}" /></button>`).join('')}
+          ${pics.map((src, k) => `<button class="th" data-v="photo" data-k="${k}"><img src="${src}" alt="Photo ${k + 1}" loading="lazy" /></button>`).join('')}
         </div>
+        <button class="sh-arr prev" data-go="-1" aria-label="Photo précédente">${arrow}</button>
+        <button class="sh-arr next" data-go="1" aria-label="Photo suivante">${arrow}</button>
+        <span class="sh-count mono" id="sh-count"></span>
         <p class="sh-hint">Faites glisser pour tourner</p>
       </div>
       <div class="sh-info">
@@ -366,12 +371,31 @@ function openSheet(i) {
     .catch(() => { load.textContent = 'Modèle indisponible'; sheet.dataset.view = 'photo'; });
   $$('[data-close]', sheet).forEach(b => b.addEventListener('click', closeSheet));
   $$('[data-step]', sheet).forEach(b => b.addEventListener('click', () => openSheet(state.sheet + Number(b.dataset.step))));
-  $$('.th', sheet).forEach(b => b.addEventListener('click', () => {
-    state.view = b.dataset.v;
-    sheet.dataset.view = state.view;
-    if (b.dataset.src) $('#sh-photo').src = b.dataset.src;
-    $$('.th', sheet).forEach(x => x.classList.toggle('on', x === b));
-  }));
+  let pi = 0;
+  const thumbs = $$('.th', sheet);
+  const setView = (v, k = pi) => {
+    state.view = v;
+    sheet.dataset.view = v;
+    pi = (k + pics.length) % pics.length;
+    if (v === 'photo') $('#sh-photo').src = pics[pi];
+    $('#sh-count').textContent = `${pi + 1} / ${pics.length}`;
+    thumbs.forEach(x => x.classList.toggle('on', v === '3d' ? x.dataset.v === '3d' : Number(x.dataset.k) === pi));
+    const on = thumbs.find(x => x.classList.contains('on'));
+    on?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  };
+  setView(state.view, 0);
+  thumbs.forEach(b => b.addEventListener('click', () => setView(b.dataset.v, Number(b.dataset.k || 0))));
+  $$('[data-go]', sheet).forEach(b => b.addEventListener('click', () => setView('photo', pi + Number(b.dataset.go))));
+  const ph = $('#sh-photo');
+  let sx = null;
+  ph.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  ph.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) setView('photo', pi + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+  sheetGo = d => setView('photo', pi + d);
   $('#sh-rent').addEventListener('click', () => {
     state.vehicle = f.id;
     const sel = $('#veh');
@@ -409,8 +433,9 @@ window.addEventListener('keydown', e => {
   }
   if ($('#sheet').classList.contains('open')) {
     if (e.key === 'Escape') closeSheet();
-    if (e.key === 'ArrowRight') openSheet(state.sheet + 1);
-    if (e.key === 'ArrowLeft') openSheet(state.sheet - 1);
+    const photo = $('#sheet').dataset.view === 'photo';
+    if (e.key === 'ArrowRight') photo ? sheetGo(1) : openSheet(state.sheet + 1);
+    if (e.key === 'ArrowLeft') photo ? sheetGo(-1) : openSheet(state.sheet - 1);
   } else if (state.route === 'atelier' && window.scrollY < 200) {
     if (e.key === 'ArrowRight') selectSpot(state.spot + 1);
     if (e.key === 'ArrowLeft') selectSpot(state.spot - 1);
