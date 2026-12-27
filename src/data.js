@@ -72,7 +72,7 @@ export const FLEET = [
   },
   {
     id: 'sprinter', short: 'VAN VIP', name: 'Mercedes Sprinter VIP', cat: 'Van VIP', img: './img/fleet/sprinter-photo.jpg', model: './models/fleet/sprinter.glb',
-    gallery: ['./img/fleet/sprinter-photo.jpg', './img/fleet/sprinter-nuit.jpg', './img/fleet/sprinter-int1.jpg', './img/fleet/sprinter-int2.jpg', './img/fleet/sprinter.jpg'],
+    gallery: ['./img/fleet/sprinter-photo.jpg', './img/fleet/sprinter-nuit.jpg', './img/fleet/sprinter-int1.jpg', './img/fleet/sprinter-int2.jpg'],
     text: 'Un salon privé sur roues : fauteuils en cuir capitonné, grand écran, ciel étoilé et éclairage d’ambiance. Idéal pour vos soirées, transferts et événements, avec chauffeur.',
     specs: [['Sièges', 'Cuir capitonné'], ['Écran', 'TV intégrée'], ['Chauffeur', 'En option']]
   },

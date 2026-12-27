@@ -377,11 +377,13 @@ function openSheet(i) {
     state.view = v;
     sheet.dataset.view = v;
     pi = (k + pics.length) % pics.length;
-    if (v === 'photo') $('#sh-photo').src = pics[pi];
+    if (v === 'photo') { $('#sh-photo').src = pics[pi]; $('#sh-photo').classList.toggle('contain', /-photo\.jpg$/.test(pics[pi])); }
     $('#sh-count').textContent = `${pi + 1} / ${pics.length}`;
     thumbs.forEach(x => x.classList.toggle('on', v === '3d' ? x.dataset.v === '3d' : Number(x.dataset.k) === pi));
     const on = thumbs.find(x => x.classList.contains('on'));
-    on?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const row = $('.sh-thumbs', sheet);
+    if (on && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+    $('.sh-stage', sheet).scrollLeft = 0;
   };
   setView(state.view, 0);
   thumbs.forEach(b => b.addEventListener('click', () => setView(b.dataset.v, Number(b.dataset.k || 0))));
